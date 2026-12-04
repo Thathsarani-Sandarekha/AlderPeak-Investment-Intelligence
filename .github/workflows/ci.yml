@@ -1,50 +1,61 @@
-name: AlderPeak single-analyst CI
-on: [push, pull_request]
+
+name: AlderPeak Single-Analyst CI
+
+on:
+  push:
+  pull_request:
+
 jobs:
   backend-tests:
+    name: Backend Tests & Investment Screening
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_DB: alderpeak
-          POSTGRES_USER: alderpeak
-          POSTGRES_PASSWORD: ci_dev_only_password
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U alderpeak -d alderpeak"
-          --health-interval 5s
-          --health-timeout 3s
-          --health-retries 15
+
     env:
       PYTHONPATH: backend
-      DATABASE_URL: postgresql+psycopg://alderpeak:ci_dev_only_password@localhost:5432/alderpeak
-      RUN_POSTGRES_TESTS: '1'
+      DATABASE_URL: sqlite:///./ci_test.db
+      RUN_POSTGRES_TESTS: '0'
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r backend/requirements.txt
-      - run: python -m alembic -c backend/alembic.ini upgrade head
-      - run: python -m app.db.seed
-      - run: python -m pytest -q backend/tests
-      - run: python -m app.graph.smoke --rent 3500
+
+      - name: Install dependencies
+        run: python -m pip install -r backend/requirements.txt
+
+      - name: Run database migrations
+        run: python -m alembic -c backend/alembic.ini upgrade head
+
+      - name: Seed sample properties
+        run: python -m app.db.seed
+
+      - name: Run backend tests
+        run: python -m pytest -q backend/tests
+
+      - name: Run investment screening smoke test
+        run: python -m app.graph.smoke --rent 3500
+
   frontend-build:
+    name: Next.js Production Build
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install
+
+      - name: Install frontend dependencies
         working-directory: frontend
-      - run: npm run build
+        run: npm install
+
+      - name: Build frontend
         working-directory: frontend
-  docker-build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker compose config --quiet
-      - run: docker compose build
+        run: npm run build

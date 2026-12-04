@@ -215,7 +215,7 @@ AlderPeak-Investment-Intelligence/
 ├── scripts/                # Report archive utility
 ├── .github/workflows/      # CI and ECR publishing workflows
 ├── .env.example            # Local configuration template
-├── docker-compose.yml     # Optional containerized execution
+├── docker-compose.yml     # Containerized execution
 ├── environment.yml        # Conda environment
 └── README.md               # Project documentation
 ```
