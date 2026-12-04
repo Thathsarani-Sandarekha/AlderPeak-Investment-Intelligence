@@ -121,7 +121,6 @@ npm run dev
 
 Open the workspace at **http://localhost:3000**.
 
-This standalone project initializes its own SQLite database and Alembic revision history. Keep any earlier project databases separate.
 
 ## Example: a $320,000 Dallas rental
 
