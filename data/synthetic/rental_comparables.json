@@ -1,0 +1,46 @@
+[
+  {
+    "id": "COMP-001",
+    "record_type": "synthetic",
+    "location": "Dallas, TX, USA",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "interior_sqft": 1650,
+    "monthly_rent": 2350,
+    "source_type": "synthetic",
+    "source_label": "Portfolio demonstration record"
+  },
+  {
+    "id": "COMP-002",
+    "record_type": "synthetic",
+    "location": "Dallas, TX, USA",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "interior_sqft": 1810,
+    "monthly_rent": 2450,
+    "source_type": "synthetic",
+    "source_label": "Portfolio demonstration record"
+  },
+  {
+    "id": "COMP-003",
+    "record_type": "synthetic",
+    "location": "Dallas, TX, USA",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "interior_sqft": 1690,
+    "monthly_rent": 2550,
+    "source_type": "synthetic",
+    "source_label": "Portfolio demonstration record"
+  },
+  {
+    "id": "COMP-004",
+    "record_type": "synthetic",
+    "location": "Dallas, TX, USA",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "interior_sqft": 1780,
+    "monthly_rent": 2250,
+    "source_type": "synthetic",
+    "source_label": "Portfolio demonstration record"
+  }
+]

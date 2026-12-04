@@ -1,0 +1,50 @@
+name: AlderPeak single-analyst CI
+on: [push, pull_request]
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: alderpeak
+          POSTGRES_USER: alderpeak
+          POSTGRES_PASSWORD: ci_dev_only_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U alderpeak -d alderpeak"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      PYTHONPATH: backend
+      DATABASE_URL: postgresql+psycopg://alderpeak:ci_dev_only_password@localhost:5432/alderpeak
+      RUN_POSTGRES_TESTS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r backend/requirements.txt
+      - run: python -m alembic -c backend/alembic.ini upgrade head
+      - run: python -m app.db.seed
+      - run: python -m pytest -q backend/tests
+      - run: python -m app.graph.smoke --rent 3500
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose build

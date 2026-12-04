@@ -1,0 +1,64 @@
+{
+  "family": "alderpeak-backend",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/alderpeak-ecs-execution",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/alderpeak-backend-task",
+  "containerDefinitions": [
+    {
+      "name": "backend",
+      "image": "ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/alderpeak-backend:COMMIT_SHA",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "CORS_ORIGINS",
+          "value": "https://PRIVATE_DEMO_HOST"
+        },
+        {
+          "name": "ARTIFACT_STORAGE",
+          "value": "local"
+        },
+        {
+          "name": "S3_ARTIFACT_BUCKET",
+          "value": "PRIVATE_BUCKET_NAME"
+        },
+        {
+          "name": "AWS_REGION",
+          "value": "REGION"
+        },
+        {
+          "name": "GROQ_MODEL",
+          "value": "openai/gpt-oss-20b"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "DATABASE_URL",
+          "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:REPLACE_WITH_FULL_DB_URL_SECRET_ARN_SUFFIX"
+        },
+        {
+          "name": "GROQ_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:REPLACE_WITH_FULL_GROQ_SECRET_ARN_SUFFIX"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/alderpeak-backend",
+          "awslogs-region": "REGION",
+          "awslogs-stream-prefix": "backend"
+        }
+      }
+    }
+  ]
+}

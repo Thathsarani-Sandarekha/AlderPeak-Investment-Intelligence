@@ -1,0 +1,46 @@
+name: Publish AlderPeak images to ECR (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: aws-demo
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      ECR_BACKEND_REPOSITORY: ${{ vars.ECR_BACKEND_REPOSITORY }}
+      ECR_FRONTEND_REPOSITORY: ${{ vars.ECR_FRONTEND_REPOSITORY }}
+      NEXT_PUBLIC_API_URL: ${{ vars.DEMO_API_ORIGIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r backend/requirements.txt
+      - run: python -m pytest backend/tests -q
+        env:
+          PYTHONPATH: backend
+      - name: Validate required configuration
+        run: |
+          set -eu
+          test -n "$AWS_REGION" && test -n "$ECR_BACKEND_REPOSITORY" && test -n "$ECR_FRONTEND_REPOSITORY"
+          case "$NEXT_PUBLIC_API_URL" in https://*) ;; *) echo 'Configure HTTPS demo API origin'; exit 1;; esac
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ECR_PUBLISH_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+      - name: Build and publish commit-tagged images
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          set -eu
+          backend="$REGISTRY/$ECR_BACKEND_REPOSITORY:$GITHUB_SHA"
+          frontend="$REGISTRY/$ECR_FRONTEND_REPOSITORY:$GITHUB_SHA"
+          docker build -f backend/Dockerfile -t "$backend" .
+          docker build -f frontend/Dockerfile --build-arg NEXT_PUBLIC_API_URL="$NEXT_PUBLIC_API_URL" -t "$frontend" .
+          docker push "$backend"
+          docker push "$frontend"

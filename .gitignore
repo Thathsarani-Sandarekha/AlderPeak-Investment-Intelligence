@@ -1,0 +1,41 @@
+# Credentials
+.env
+.env.*
+!.env.example
+!.env.local.example
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+node_modules/
+.next/
+out/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+.DS_Store
+*.db
+*.sqlite3
+logs/
+
+# Live and local synthetic benchmark artifacts; keep run records local unless intentionally published.
+evals/results/run_*.json
+
+# Locally generated benchmark exports
+evals/results/benchmark_*.json
+
+
+# Additional SQLite files
+*.sqlite
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Temporary files
+*.tmp
+*.bak

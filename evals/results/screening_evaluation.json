@@ -1,0 +1,1193 @@
+{
+  "benchmark": "AlderPeak policy-conformance synthetic screening evaluation",
+  "date_utc": "2026-12-04T08:22:59.534275+00:00",
+  "methodology": "Independent float-formula oracle and separately coded published risk/evidence policies, evaluated against the local Python workflow. Forty variations of one synthetic sample property; labels are policy-based, not independent expert judgments.",
+  "limitations": [
+    "Forty cases are controlled variations of one fictional property; risk/conflict labels were derived from the same published business thresholds, so the measured F1 reflects policy conformance, not predictive accuracy or independent expert judgments.",
+    "Evidence support checks only whether cited IDs resolve to supplied synthetic records or named deterministic tools; it does not authenticate their factual correctness.",
+    "Offline cases exercise Python workflow, not API, frontend, or live Groq reasoning. Optional live mode is a small smoke test only.",
+    "No longitudinal prediction, real market performance, actual investment returns or inter-rater validation measured."
+  ],
+  "sample_size": 40,
+  "metrics": {
+    "core_workflow_task_success": {
+      "count": 40,
+      "total": 40,
+      "rate": 1.0
+    },
+    "risk_detection": {
+      "tp": 141,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "risk_exact_case_accuracy": 1.0,
+    "conflict_detection": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "conflict_exact_case_accuracy": 1.0,
+    "escalation": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "unsafe_non_escalations": 0,
+    "financial_accuracy": {
+      "checked_values": 399,
+      "per_field_mean_absolute_error": {
+        "annual_cash_flow": 0.004389,
+        "annual_debt_service": 0.004539,
+        "cap_rate_pct": 0.001288,
+        "cash_on_cash_pct": 0.00376,
+        "dscr": 0.003092,
+        "effective_gross_income": 0.0,
+        "loan_amount": 0.0,
+        "monthly_debt_service": 0.004323,
+        "net_operating_income": 0.00015,
+        "total_operating_expenses": 0.00015
+      },
+      "out_of_tolerance": 0
+    },
+    "evidence_id_resolvability": {
+      "resolved": 428,
+      "references": 428,
+      "rate": 1.0,
+      "orphan_ids": []
+    },
+    "median_in_process_python_workflow_ms": 0.24
+  },
+  "live_groq": [
+    {
+      "case": "baseline_market_rent",
+      "mode": "groq",
+      "tokens": 1079,
+      "model_errors": [],
+      "risk_matches_rules_only": true,
+      "recommendation": "requires_further_review"
+    },
+    {
+      "case": "market_premium_3500",
+      "mode": "groq",
+      "tokens": 1120,
+      "model_errors": [],
+      "risk_matches_rules_only": true,
+      "recommendation": "requires_further_review"
+    },
+    {
+      "case": "premium_boundary_3000",
+      "mode": "groq",
+      "tokens": 1098,
+      "model_errors": [],
+      "risk_matches_rules_only": true,
+      "recommendation": "requires_further_review"
+    }
+  ],
+  "cases": [
+    {
+      "case": "baseline_market_rent",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.48,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "market_premium_3500",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.35,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "premium_boundary_3000",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.31,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "premium_over_boundary_3001",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.28,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "range_boundary_2805",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.26,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "range_over_boundary_2806",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.26,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "high_rent_5000",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "observed_risk": [
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.27,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "low_rent_1200",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.29,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "zero_rent",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.27,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "rent_3200",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.25,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "rent_2401",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.25,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "rent_2300",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.26,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "high_vacancy",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.25,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "all_cash",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "observed_risk": [
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.25,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "high_interest",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.25,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "high_hoa",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.24,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "high_tax",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.24,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "other_income",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [],
+      "observed_risk": [],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.23,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "purchase_price_mismatch",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "PRICE_INPUT_DISCREPANCY"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "PRICE_INPUT_DISCREPANCY"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.24,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "listed_rent_mismatch",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "LISTING_RENT_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "LISTING_RENT_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.32,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "no_comparables",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "observed_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.17,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "one_comparable",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "observed_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.19,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "two_comparables",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "observed_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.19,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "three_comparables",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.23,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "wrong_city_comparables",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "observed_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.19,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "wrong_bedroom_comparables",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "observed_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.17,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "wrong_state_comparables",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "observed_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.19,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "one_wrong_city_comparable",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.24,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "two_outsize_comparables",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DATA_QUALITY",
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "INSUFFICIENT_RENT_EVIDENCE",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "observed_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.21,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "duplicate_evidence_id",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "observed_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.22,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "invalid_negative_comp_rent",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "observed_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.22,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "invalid_zero_comp_rent",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "observed_conflicts": [
+        "MARKET_EVIDENCE_GAP"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.22,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "inspection_cost_24000",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "REPAIR_BUDGET_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "REPAIR_BUDGET_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.29,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "inspection_cost_boundary_16000",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.27,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "inspection_cost_16001",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "REPAIR_BUDGET_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "REPAIR_BUDGET_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.26,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "lease_claim_3500",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "LEASE_VS_MARKET_RENT"
+      ],
+      "observed_conflicts": [
+        "LEASE_VS_MARKET_RENT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.24,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "lease_claim_2600",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "LEASE_VS_UNDERWRITING"
+      ],
+      "observed_conflicts": [
+        "LEASE_VS_UNDERWRITING"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.24,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "lease_claim_2400",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "LOW_DSCR",
+        "NEGATIVE_CASH_FLOW"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [],
+      "observed_conflicts": [],
+      "escalation_expected": false,
+      "escalation_observed": false,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.24,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "combined_high_rent_and_repair",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "observed_risk": [
+        "DOWNSIDE_NEGATIVE_CASH_FLOW",
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "LEASE_VS_MARKET_RENT",
+        "REPAIR_BUDGET_CONFLICT",
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "LEASE_VS_MARKET_RENT",
+        "REPAIR_BUDGET_CONFLICT",
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.27,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    },
+    {
+      "case": "zero_interest_high_rent",
+      "success": true,
+      "risk_exact": true,
+      "expected_risk": [
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "observed_risk": [
+        "RENT_INPUT_DISCREPANCY",
+        "UNSUPPORTED_RENT_PREMIUM"
+      ],
+      "conflict_exact": true,
+      "expected_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "observed_conflicts": [
+        "UNDERWRITTEN_RENT_CONFLICT"
+      ],
+      "escalation_expected": true,
+      "escalation_observed": true,
+      "financial_mismatches": {},
+      "elapsed_ms": 0.24,
+      "execution_mode": "rules_only",
+      "model_tokens": 0
+    }
+  ]
+}
